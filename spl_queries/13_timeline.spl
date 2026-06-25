@@ -1,0 +1,2 @@
+index=main (sourcetype=dns-log OR sourcetype=web-access OR sourcetype=windows-auth OR sourcetype=sysmon)
+| timechart span=1h count by sourcetype

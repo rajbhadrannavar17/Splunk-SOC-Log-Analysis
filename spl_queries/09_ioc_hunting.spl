@@ -1,0 +1,2 @@
+index=main (sourcetype=web-access OR sourcetype=dns-log OR sourcetype=sysmon OR sourcetype=windows-auth) ("185.220.101.5" OR "administrator" OR "admin" OR "Downloads" OR "Temp" OR "ChromeSetup.exe" OR status=500)
+| table _time sourcetype host _raw

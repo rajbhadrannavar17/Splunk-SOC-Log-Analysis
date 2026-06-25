@@ -1,0 +1,25 @@
+{
+  "title": "Splunk SOC Log Analysis",
+  "description": "Portfolio SOC dashboard covering auth, DNS, web, Sysmon, endpoint, IOC, and timeline searches.",
+  "queries": {
+    "01_environment_inventory.spl": "| eventcount summarize=false index=* | stats sum(count) as events by index\n| append [| metadata type=hosts index=* | eval object=\"host\" | table object host totalCount]\n| append [| metadata type=sourcetypes index=* | eval object=\"sourcetype\" | table object sourcetype totalCount]",
+    "02_authentication.spl": "index=main sourcetype=windows-auth\n| rex field=_raw \"^(?<event_time>[^|]+)\\s\\|\\s(?<host>[^|]+)\\s\\|\\s(?<event_code>\\d+)\\s\\|\\s(?<user>[^|]+)\\s\\|\\s(?<src_ip>[^|]+)\\s\\|\\s(?<result>\\w+)\"\n| stats count by user src_ip result event_code",
+    "03_failed_logins.spl": "index=main sourcetype=windows-auth (4625 OR FAIL*)\n| rex field=_raw \"\\|\\s(?<event_code>\\d+)\\s\\|\\s(?<user>[^|]+)\\s\\|\\s(?<src_ip>[^|]+)\\s\\|\\s(?<result>\\w+)\"\n| stats count as failures by user src_ip | sort - failures",
+    "04_dns_hunting.spl": "index=main sourcetype=dns-log\n| rex field=_raw \"\\|\\s(?<src_ip>\\d+\\.\\d+\\.\\d+\\.\\d+)\\s\\|\\s(?<domain>[^|]+)\\s\\|\\s(?<query_type>\\w+)\"\n| stats count dc(src_ip) as unique_clients by domain query_type | sort - count",
+    "05_web_access.spl": "index=main sourcetype=web-access\n| rex field=_raw \"\\|\\s(?<src_ip>\\d+\\.\\d+\\.\\d+\\.\\d+)\\s\\|\\s(?<method>\\w+)\\s\\|\\s(?<uri>[^|]+)\\s\\|\\s(?<status>\\d+)\"\n| stats count by src_ip method uri status | sort - count",
+    "06_http_errors.spl": "index=main sourcetype=web-access\n| rex field=_raw \"\\|\\s(?<src_ip>\\d+\\.\\d+\\.\\d+\\.\\d+)\\s\\|\\s(?<method>\\w+)\\s\\|\\s(?<uri>[^|]+)\\s\\|\\s(?<status>\\d+)\"\n| where status>=400 | stats count by status uri src_ip | sort - count",
+    "07_sysmon_file_creation.spl": "index=main sourcetype=sysmon (\"| 11 |\" OR CREATE)\n| rex field=_raw \"\\|\\s(?<event_code>\\d+)\\s\\|\\s(?<process>[^|]+)\\s\\|\\s(?<file_path>[^|]+)\\s\\|\\s(?<action>\\w+)\"\n| stats count by process file_path action | sort - count",
+    "08_endpoint_activity.spl": "index=main sourcetype=sysmon\n| rex field=_raw \"^(?<event_time>[^|]+)\\s\\|\\s(?<endpoint>[^|]+)\\s\\|\\s(?<event_code>\\d+)\\s\\|\\s(?<process>[^|]+)\"\n| timechart span=1h count by process limit=10",
+    "09_ioc_hunting.spl": "index=main (sourcetype=web-access OR sourcetype=dns-log OR sourcetype=sysmon OR sourcetype=windows-auth) (\"185.220.101.5\" OR \"administrator\" OR \"admin\" OR \"Downloads\" OR \"Temp\" OR \"ChromeSetup.exe\" OR status=500)\n| table _time sourcetype host _raw",
+    "10_top_ips.spl": "index=main (sourcetype=web-access OR sourcetype=dns-log OR sourcetype=windows-auth)\n| rex field=_raw \"(?<src_ip>\\d+\\.\\d+\\.\\d+\\.\\d+)\" | top src_ip limit=20",
+    "11_top_users.spl": "index=main sourcetype=windows-auth\n| rex field=_raw \"\\|\\s\\d+\\s\\|\\s(?<user>[^|]+)\\s\\|\" | top user limit=20",
+    "12_top_domains.spl": "index=main sourcetype=dns-log\n| rex field=_raw \"\\|\\s\\d+\\.\\d+\\.\\d+\\.\\d+\\s\\|\\s(?<domain>[^|]+)\\s\\|\" | top domain limit=20",
+    "13_timeline.spl": "index=main (sourcetype=dns-log OR sourcetype=web-access OR sourcetype=windows-auth OR sourcetype=sysmon)\n| timechart span=1h count by sourcetype"
+  },
+  "sourceTypes": {
+    "dns-log": 8735,
+    "web-access": 8634,
+    "windows-auth": 8704,
+    "sysmon": 8908
+  }
+}

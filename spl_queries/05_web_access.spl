@@ -1,0 +1,3 @@
+index=main sourcetype=web-access
+| rex field=_raw "\|\s(?<src_ip>\d+\.\d+\.\d+\.\d+)\s\|\s(?<method>\w+)\s\|\s(?<uri>[^|]+)\s\|\s(?<status>\d+)"
+| stats count by src_ip method uri status | sort - count

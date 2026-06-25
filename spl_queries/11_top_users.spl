@@ -1,0 +1,2 @@
+index=main sourcetype=windows-auth
+| rex field=_raw "\|\s\d+\s\|\s(?<user>[^|]+)\s\|" | top user limit=20

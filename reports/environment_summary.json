@@ -1,0 +1,134 @@
+{
+  "index": "main",
+  "sourcetypes": {
+    "dns-log": 8735,
+    "web-access": 8634,
+    "windows-auth": 8704,
+    "sysmon": 8908
+  },
+  "top_users": [
+    [
+      "admin",
+      1150
+    ],
+    [
+      "kclark",
+      1133
+    ],
+    [
+      "asmith",
+      1106
+    ],
+    [
+      "administrator",
+      1105
+    ],
+    [
+      "tbrown",
+      1084
+    ],
+    [
+      "mwilliams",
+      1067
+    ],
+    [
+      "lharris",
+      1049
+    ],
+    [
+      "jdoe",
+      1010
+    ]
+  ],
+  "top_ips": [
+    [
+      "185.220.101.5",
+      360
+    ],
+    [
+      "203.0.113.50",
+      360
+    ],
+    [
+      "8.8.8.8",
+      342
+    ],
+    [
+      "1.1.1.1",
+      335
+    ],
+    [
+      "104.244.42.1",
+      311
+    ],
+    [
+      "192.168.1.45",
+      134
+    ],
+    [
+      "192.168.1.47",
+      131
+    ],
+    [
+      "192.168.1.242",
+      128
+    ],
+    [
+      "192.168.1.123",
+      127
+    ],
+    [
+      "192.168.1.176",
+      122
+    ]
+  ],
+  "top_domains": [
+    [
+      "aws.amazon.com",
+      1498
+    ],
+    [
+      "github.com",
+      1463
+    ],
+    [
+      "slack.com",
+      1459
+    ],
+    [
+      "microsoft.com",
+      1458
+    ],
+    [
+      "google.com",
+      1414
+    ],
+    [
+      "linkedin.com",
+      1408
+    ],
+    [
+      "38q8opxnexhijfqmg4u8o0juqs1hexcq.exfil-helper-c2-server.net",
+      1
+    ],
+    [
+      "vhr2t5resx5m4kdxkkwu73qi55lx0cgl.exfil-helper-c2-server.net",
+      1
+    ],
+    [
+      "x4cgjbnsjvcp0g0z2u5jnfvtrn6idvzl.exfil-helper-c2-server.net",
+      1
+    ],
+    [
+      "p0mhwdlbf3exniid757pdlax46ud44dv.exfil-helper-c2-server.net",
+      1
+    ]
+  ],
+  "findings": {
+    "tor_exit_node": 360,
+    "suspicious_docs_or_downloads": 2917,
+    "admin_activity": 2255,
+    "http_errors": 303,
+    "failed_logins": 510
+  }
+}

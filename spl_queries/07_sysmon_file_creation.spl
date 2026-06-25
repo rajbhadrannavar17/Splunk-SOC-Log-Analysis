@@ -1,0 +1,3 @@
+index=main sourcetype=sysmon ("| 11 |" OR CREATE)
+| rex field=_raw "\|\s(?<event_code>\d+)\s\|\s(?<process>[^|]+)\s\|\s(?<file_path>[^|]+)\s\|\s(?<action>\w+)"
+| stats count by process file_path action | sort - count

@@ -1,0 +1,2 @@
+index=main (sourcetype=web-access OR sourcetype=dns-log OR sourcetype=windows-auth)
+| rex field=_raw "(?<src_ip>\d+\.\d+\.\d+\.\d+)" | top src_ip limit=20

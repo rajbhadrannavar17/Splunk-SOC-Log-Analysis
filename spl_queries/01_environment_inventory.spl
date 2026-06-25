@@ -1,0 +1,3 @@
+| eventcount summarize=false index=* | stats sum(count) as events by index
+| append [| metadata type=hosts index=* | eval object="host" | table object host totalCount]
+| append [| metadata type=sourcetypes index=* | eval object="sourcetype" | table object sourcetype totalCount]

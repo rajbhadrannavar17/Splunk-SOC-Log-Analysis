@@ -1,0 +1,2 @@
+index=main sourcetype=dns-log
+| rex field=_raw "\|\s\d+\.\d+\.\d+\.\d+\s\|\s(?<domain>[^|]+)\s\|" | top domain limit=20
